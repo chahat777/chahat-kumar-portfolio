@@ -1,7 +1,8 @@
-import { GraduationCap, MapPin, Calendar, Rocket, Brain, Code2, Cloud, Trophy } from 'lucide-react';
+import { ExternalLink, GraduationCap, MapPin, Calendar, Rocket, Brain, Code2, Cloud, Trophy } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
 import { Reveal } from './Reveal';
 import { educationData, focusPillars } from '../data/portfolioData';
+import { siteConfig } from '../config/siteConfig';
 
 const pillarIcons = [Brain, Code2, Cloud, Trophy];
 
@@ -61,9 +62,19 @@ export function About() {
                     Initiative
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-muted)' }}>
                   Leading a student-focused career and learning initiative centered on clarity, skill growth, and helping peers navigate opportunities across technology and software engineering.
                 </p>
+                <a
+                  href={siteConfig.social.nexora}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-85"
+                  style={{ color: 'var(--accent-blue)' }}
+                >
+                  Visit nexora-career-hub.xyz
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </Reveal>

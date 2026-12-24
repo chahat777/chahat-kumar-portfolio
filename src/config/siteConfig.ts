@@ -29,6 +29,7 @@ export const siteConfig = {
     github: 'https://github.com/chahat777',
     linkedin: 'https://www.linkedin.com/in/chahat-kumar-0134b2255/',
     googleDeveloper: 'https://me.developers.google.com/u/116594539916646404616',
+    nexora: 'https://nexora-career-hub.xyz',
     email: 'mailto:chahatkumar0101@gmail.com',
   },
 

@@ -140,7 +140,16 @@ export function Hero({ onDownloadResume }: HeroProps) {
               style={{ color: 'var(--text-muted)' }}
             >
               Computer Science undergraduate at <strong className="font-semibold" style={{ color: 'var(--text)' }}>COER University, Uttarakhand</strong> focused on turning applied machine learning, full-stack web engineering, and Google Cloud fundamentals into clean, dependable software. Founder of{' '}
-              <strong className="font-semibold" style={{ color: 'var(--text)' }}>NEXORA Career Hub</strong> and a 3× hackathon winner driven by practical problem solving.
+              <a
+                href={siteConfig.social.nexora}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline decoration-[var(--accent-blue)]/50 underline-offset-4 hover:decoration-[var(--accent-blue)] transition-colors"
+                style={{ color: 'var(--text)' }}
+              >
+                NEXORA Career Hub
+              </a>{' '}
+              and a 3× hackathon winner driven by practical problem solving.
             </motion.p>
 
             {/* Primary CTA Buttons */}
@@ -365,8 +374,11 @@ export function Hero({ onDownloadResume }: HeroProps) {
                       GCP Points
                     </div>
                   </div>
-                  <div
-                    className="rounded-xl px-2.5 py-2.5 text-center"
+                  <a
+                    href={siteConfig.social.nexora}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl px-2.5 py-2.5 text-center transition-colors hover:border-[var(--border-strong)] block"
                     style={{ background: 'var(--surface-2)', border: '1px solid var(--border)' }}
                   >
                     <Sparkles className="w-3.5 h-3.5 mx-auto mb-1" style={{ color: 'var(--accent-emerald)' }} aria-hidden="true" />
@@ -376,7 +388,7 @@ export function Hero({ onDownloadResume }: HeroProps) {
                     <div className="text-[10px] leading-tight" style={{ color: 'var(--text-subtle)' }}>
                       NEXORA Hub
                     </div>
-                  </div>
+                  </a>
                 </div>
               </div>
             </div>

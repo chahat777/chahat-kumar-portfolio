@@ -391,6 +391,27 @@ export function Contact() {
                     <ExternalLink className="w-3.5 h-3.5" style={{ color: 'var(--text-subtle)' }} aria-hidden="true" />
                   </a>
                 </li>
+                <li>
+                  <a
+                    href={siteConfig.social.nexora}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl transition-colors"
+                    style={{
+                      background: 'var(--surface-2)',
+                      border: '1px solid var(--border)',
+                      color: 'var(--text)',
+                    }}
+                  >
+                    <span className="inline-flex items-center gap-2.5 text-sm font-medium">
+                      <ExternalLink className="w-4 h-4" style={{ color: 'var(--accent-emerald)' }} aria-hidden="true" />
+                      NEXORA Career Hub
+                    </span>
+                    <span className="font-mono text-[10px]" style={{ color: 'var(--text-subtle)' }}>
+                      nexora-career-hub.xyz
+                    </span>
+                  </a>
+                </li>
               </ul>
             </div>
           </Reveal>

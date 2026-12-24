@@ -204,9 +204,9 @@ export const projectsList: ProjectItem[] = [
       'Designed for extensibility toward cloud-hosted data pipelines such as BigQuery.',
     ],
     stack: ['Python', 'Machine Learning', 'Pandas', 'Scikit-learn', 'React', 'Data Visualization'],
-    githubUrl: null, // EDITABLE: add verified GitHub URL
+    githubUrl: 'https://github.com/chahat777/Kamboj',
     liveDemoUrl: null, // EDITABLE: add verified live demo URL
-    statusNote: 'Add your verified repository and demo links in src/data/portfolioData.ts.',
+    statusNote: 'Source code linked to GitHub (Disaster Detection & Seismic Activity Monitoring System). Add a live demo link in src/data/portfolioData.ts when ready.',
   },
   {
     id: 'water-usage-tracker',

@@ -27,7 +27,17 @@ export function Footer() {
               </span>
             </a>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-              {siteConfig.roleHeadline} · Founder of NEXORA Career Hub.
+              {siteConfig.roleHeadline} · Founder of{' '}
+              <a
+                href={siteConfig.social.nexora}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-current/40 underline-offset-2 hover:decoration-current"
+                style={{ color: 'var(--text)' }}
+              >
+                NEXORA Career Hub
+              </a>
+              .
             </p>
           </div>
 
