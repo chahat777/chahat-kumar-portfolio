@@ -227,9 +227,9 @@ export const projectsList: ProjectItem[] = [
       'Accessible, responsive interface tailored for both desktop and mobile browsers.',
     ],
     stack: ['HTML', 'CSS', 'JavaScript', 'React', 'SQLite', 'MySQL'],
-    githubUrl: null, // EDITABLE: add verified GitHub URL
+    githubUrl: 'https://github.com/chahat777/Water-Usage-Tracker',
     liveDemoUrl: null, // EDITABLE: add verified live demo URL
-    statusNote: 'Add your verified repository and demo links in src/data/portfolioData.ts.',
+    statusNote: 'Source code linked to GitHub. Add a verified live demo link in src/data/portfolioData.ts when ready.',
   },
   {
     id: 'cropsense-ai',
@@ -250,9 +250,9 @@ export const projectsList: ProjectItem[] = [
       'Clean web-ready interface concept for entering parameters and viewing guidance.',
     ],
     stack: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
-    githubUrl: null, // EDITABLE: add verified GitHub URL
+    githubUrl: 'https://github.com/chahat777/cropsense-ai',
     liveDemoUrl: null, // EDITABLE: add verified live demo URL
-    statusNote: 'Add your verified repository and demo links in src/data/portfolioData.ts.',
+    statusNote: 'Source code linked to GitHub. Add a verified live demo link in src/data/portfolioData.ts when ready.',
   },
 ];
 
