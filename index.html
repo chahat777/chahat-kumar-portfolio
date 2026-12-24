@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Color scheme declaration + inline FOUC-prevention script -->
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('color-scheme');
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) {
+            meta.content = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          }
+        } catch (e) {
+          var fallbackMeta = document.querySelector('meta[name="color-scheme"]');
+          if (fallbackMeta) fallbackMeta.content = 'dark';
+        }
+      })();
+    </script>
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Chahat Kumar — AI/ML Developer, Full Stack Engineer &amp; Cloud Enthusiast</title>
+    <meta
+      name="description"
+      content="Portfolio of Chahat Kumar, a pre-final-year B.Tech CSE (AI &amp; ML) student at COER University, 3x hackathon winner, Founder of NEXORA Career Hub, and Google Cloud Arcade achiever."
+    />
+    <meta
+      name="keywords"
+      content="Chahat Kumar, AI ML Developer, Full Stack Developer, Google Cloud, COER University, NEXORA Career Hub, Python, React, Django, Machine Learning, BigQuery, Portfolio"
+    />
+    <meta name="author" content="Chahat Kumar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#08090D" />
+
+    <!-- Configurable Canonical URL: update to your live domain before launch -->
+    <link rel="canonical" href="https://your-domain.example/" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chahat Kumar — AI/ML Developer &amp; Full Stack Engineer" />
+    <meta
+      property="og:description"
+      content="Building intelligent solutions for a smarter digital world. Explore AI/ML systems, full-stack projects, Google Cloud achievements, and internship experience."
+    />
+    <meta property="og:url" content="https://your-domain.example/" />
+    <meta property="og:site_name" content="Chahat Kumar" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chahat Kumar — AI/ML Developer &amp; Full Stack Engineer" />
+    <meta
+      name="twitter:description"
+      content="Pre-final-year B.Tech CSE (AI &amp; ML) student, 3x hackathon winner, Founder of NEXORA Career Hub, and Google Cloud enthusiast."
+    />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Person Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Chahat Kumar",
+        "url": "https://your-domain.example/",
+        "email": "mailto:chahatkumar0101@gmail.com",
+        "jobTitle": "AI/ML Developer, Full Stack Developer & Cloud Enthusiast",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Muzaffarnagar",
+          "addressRegion": "Uttar Pradesh",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "COER University, Uttarakhand"
+        },
+        "founder": {
+          "@type": "Organization",
+          "name": "NEXORA Career Hub"
+        },
+        "knowsAbout": [
+          "Artificial Intelligence",
+          "Machine Learning",
+          "Full Stack Web Development",
+          "Python",
+          "React",
+          "Django",
+          "Flutter",
+          "Google Cloud Platform",
+          "BigQuery",
+          "SQL"
+        ],
+        "sameAs": [
+          "https://github.com/chahat777",
+          "https://www.linkedin.com/in/chahat-kumar-0134b2255/",
+          "https://me.developers.google.com/u/116594539916646404616"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
