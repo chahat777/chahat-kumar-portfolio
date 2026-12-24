@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace https://your-domain.example with your actual deployed domain -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://your-domain.example/</loc>
+    <loc>https://chahat-kumar-portfolio.vercel.app/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>

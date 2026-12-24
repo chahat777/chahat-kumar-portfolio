@@ -11,8 +11,8 @@ export const siteConfig = {
   location: 'Muzaffarnagar, Uttar Pradesh, India',
   email: 'chahatkumar0101@gmail.com',
 
-  // Update this canonical URL when connecting your custom domain
-  canonicalUrl: 'https://your-domain.example',
+  // Live production URL (update if you connect a custom domain later)
+  canonicalUrl: 'https://chahat-kumar-portfolio.vercel.app',
 
   // Place your exact supplied resume PDF in /public/resume.pdf
   resumeUrl: '/resume.pdf',
