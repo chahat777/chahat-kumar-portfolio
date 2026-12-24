@@ -18,9 +18,8 @@ export const siteConfig = {
   resumeUrl: '/resume.pdf',
   resumeFileName: 'Chahat_Kumar_Resume.pdf',
 
-  // Optional: place a portrait photograph in /public/profile.jpg and set to '/profile.jpg'
-  // When null (or if image fails to load), a sleek CK editorial monogram showcase is rendered.
-  profileImageUrl: null as string | null,
+  // Profile portrait image located in /public/profile.jpg
+  profileImageUrl: '/profile.jpg' as string | null,
 
   // Optional: add a Formspree/Web3Forms endpoint here later (no secrets or private API keys in frontend code).
   // Leave null to use the zero-backend mailto + copy summary submission flow.

@@ -290,10 +290,12 @@ export function Hero({ onDownloadResume }: HeroProps) {
                     <img
                       src={siteConfig.profileImageUrl!}
                       alt="Portrait of Chahat Kumar"
-                      width={360}
-                      height={396}
+                      width={414}
+                      height={455}
+                      loading="eager"
+                      decoding="async"
                       onError={() => setImageError(true)}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   ) : (
                     <>
