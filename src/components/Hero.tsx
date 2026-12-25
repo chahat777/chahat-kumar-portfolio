@@ -207,20 +207,23 @@ export function Hero({ onDownloadResume, onPreviewResume }: HeroProps) {
                 style={{ background: 'linear-gradient(90deg, var(--accent-blue), var(--accent-violet))' }}
                 aria-hidden="true"
               />
-              <span className="inline-flex items-center min-h-[1.85rem] overflow-hidden" aria-live="off">
+              <span
+                className="relative inline-grid items-center min-h-[2.1rem] overflow-hidden"
+                aria-live="off"
+              >
                 {prefersReducedMotion ? (
-                  <span className="font-mono text-sm sm:text-base font-semibold" style={{ color: 'var(--accent-blue)' }}>
+                  <span className="font-mono text-sm sm:text-base font-semibold leading-snug" style={{ color: 'var(--accent-blue)' }}>
                     AI/ML Developer · Full Stack Developer · Cloud Enthusiast
                   </span>
                 ) : (
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence mode="sync" initial={false}>
                     <motion.span
                       key={heroRoles[roleIndex]}
-                      initial={{ opacity: 0, y: 12 }}
+                      initial={{ opacity: 0, y: 7 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -12 }}
+                      exit={{ opacity: 0, y: -7 }}
                       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                      className="font-mono text-sm sm:text-base font-semibold inline-block"
+                      className="font-mono text-sm sm:text-base font-semibold leading-snug inline-block whitespace-nowrap col-start-1 row-start-1"
                       style={{ color: 'var(--accent-blue)' }}
                     >
                       {heroRoles[roleIndex]}

@@ -16,43 +16,54 @@ export function Navbar({ onDownloadResume }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-      if (window.scrollY < 160) {
-        setActiveId('');
-      }
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
+    let rafId = 0;
     const sectionIds = siteConfig.navLinks.map((l) => l.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
 
-    if (elements.length === 0) return;
+    const updateActive = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (window.scrollY < 160) {
-          setActiveId('');
-          return;
+      if (y < 160) {
+        setActiveId('');
+        return;
+      }
+
+      const probeLine = window.innerHeight * 0.36;
+      let current = '';
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeLine && rect.bottom > probeLine * 0.35) {
+          current = id;
         }
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-24% 0px -56% 0px', threshold: [0.1, 0.25, 0.5] }
-    );
+      }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      // If near the very bottom of the page, highlight Contact cleanly
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 48) {
+        const lastId = sectionIds[sectionIds.length - 1];
+        if (document.getElementById(lastId)) {
+          current = lastId;
+        }
+      }
+
+      setActiveId(current);
+    };
+
+    const onScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
