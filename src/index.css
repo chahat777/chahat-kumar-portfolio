@@ -36,8 +36,8 @@
   --surface-2-light: #eef2fa;
   --surface-2-dark: #171f33;
 
-  --glass-light: rgba(246, 248, 253, 0.9);
-  --glass-dark: rgba(8, 10, 16, 0.86);
+  --glass-light: rgba(246, 248, 253, 0.95);
+  --glass-dark: rgba(8, 10, 16, 0.94);
 
   --border-light: rgba(15, 23, 42, 0.09);
   --border-dark: rgba(245, 247, 255, 0.085);

@@ -5,6 +5,7 @@ import { Hero } from '../components/Hero';
 import { BackToTop } from '../components/BackToTop';
 import { ResumeNoticeDialog } from '../components/ResumeDialog';
 import { ResumePreviewDialog } from '../components/ResumePreviewDialog';
+import { ScrollStars } from '../components/motion/ScrollStars';
 import { siteConfig } from '../config/siteConfig';
 
 // Lazy-load below-the-fold sections for faster initial load & clean chunk splitting
@@ -66,8 +67,9 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col relative">
-      {/* Subtle cinematic film grain texture */}
+      {/* Subtle cinematic film grain texture + scroll-reactive falling stars */}
       <div className="film-grain" aria-hidden="true" />
+      <ScrollStars />
 
       <ScrollProgress />
       <Navbar onDownloadResume={handleDownloadResume} />
