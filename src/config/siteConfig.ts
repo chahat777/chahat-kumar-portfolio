@@ -21,9 +21,8 @@ export const siteConfig = {
   // Profile portrait image located in /public/profile.jpg
   profileImageUrl: '/profile.jpg' as string | null,
 
-  // Optional: add a Formspree/Web3Forms endpoint here later (no secrets or private API keys in frontend code).
-  // Leave null to use the zero-backend mailto + copy summary submission flow.
-  contactFormEndpoint: null as string | null,
+  // Public Formspree endpoint delivering contact form messages directly to chahatkumar0101@gmail.com
+  contactFormEndpoint: 'https://formspree.io/f/xkjbkgyr' as string | null,
 
   social: {
     github: 'https://github.com/chahat777',

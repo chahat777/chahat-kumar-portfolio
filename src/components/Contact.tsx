@@ -219,20 +219,35 @@ export function Contact() {
       message: String(data.get('message') ?? '').trim(),
     };
 
-    // Optional public form endpoint (no private secrets in client code)
+    // Public Formspree endpoint (designed for frontend use; zero private secrets exposed)
     if (siteConfig.contactFormEndpoint) {
       setIsSending(true);
       try {
         const res = await fetch(siteConfig.contactFormEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({
+            name: payload.name,
+            email: payload.email,
+            _replyto: payload.email,
+            _subject: `Portfolio Message: ${payload.subject}`,
+            subject: payload.subject,
+            message: payload.message,
+          }),
         });
         if (!res.ok) throw new Error('Request failed');
         setSubmitted(payload);
         form.reset();
+        window.setTimeout(() => {
+          statusRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 60);
+        if (announcerRef.current) {
+          announcerRef.current.textContent = 'Thank you! Your message has been sent successfully.';
+        }
       } catch {
-        setSendError('Could not submit via the configured endpoint. You can send directly via email below.');
+        setSendError(
+          `Could not send right now. Please try again or email ${siteConfig.email} directly.`
+        );
       } finally {
         setIsSending(false);
       }
@@ -446,7 +461,7 @@ export function Contact() {
                       <Check className="w-4 h-4" aria-hidden="true" />
                     </span>
                     <p className="font-display font-bold text-base" style={{ color: 'var(--text)' }}>
-                      Message ready to send
+                      {siteConfig.contactFormEndpoint ? 'Message sent!' : 'Message ready to send'}
                     </p>
                   </div>
                   <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
@@ -651,11 +666,17 @@ export function Contact() {
                       className="btn-primary-gradient inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold cursor-pointer disabled:opacity-70"
                     >
                       <Send className="w-4 h-4" aria-hidden="true" />
-                      {isSending ? 'Sending...' : 'Prepare Message'}
+                      {isSending
+                        ? 'Sending...'
+                        : siteConfig.contactFormEndpoint
+                          ? 'Send Message'
+                          : 'Prepare Message'}
                     </button>
                   </Magnetic>
                   <span className="text-xs" style={{ color: 'var(--text-subtle)' }}>
-                    Client-side validated · No automated email sent without backend
+                    {siteConfig.contactFormEndpoint
+                      ? 'Direct delivery via Formspree · Zero exposed secrets'
+                      : 'Client-side validated · No automated email sent without backend'}
                   </span>
                 </div>
               </form>
