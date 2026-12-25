@@ -2,6 +2,7 @@ import { Award, BadgeCheck, Cloud, Code, Trophy, Users } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
 import { Reveal } from './Reveal';
 import { AchievementItem, achievementsList } from '../data/portfolioData';
+import { SpotlightCard } from './motion/SpotlightCard';
 
 const categoryMeta: Record<AchievementItem['category'], { icon: typeof Trophy; colorVar: string }> = {
   Award: { icon: Trophy, colorVar: 'var(--accent-blue)' },
@@ -17,7 +18,7 @@ export function Achievements() {
     <section
       id="achievements"
       className="py-20 sm:py-28 relative"
-      style={{ background: 'color-mix(in oklab, var(--surface) 42%, var(--bg))' }}
+      style={{ background: 'color-mix(in oklab, var(--bg-alt) 85%, var(--bg))' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -33,12 +34,13 @@ export function Achievements() {
             return (
               <li key={item.id} className="h-full">
                 <Reveal delay={idx * 0.04} className="h-full">
-                  <article
-                    className="surface-card rounded-2xl p-6 h-full flex flex-col gap-3.5"
+                  <SpotlightCard
+                    as="article"
+                    className="surface-card rounded-2xl p-6 h-full flex flex-col gap-3.5 hover:-translate-y-0.5"
                     style={
                       item.featured
                         ? {
-                            borderColor: `color-mix(in oklab, ${colorVar} 30%, var(--border))`,
+                            borderColor: `color-mix(in oklab, ${colorVar} 34%, var(--border))`,
                           }
                         : undefined
                     }
@@ -66,7 +68,10 @@ export function Achievements() {
                     </div>
 
                     <div>
-                      <h3 className="font-display font-bold text-lg leading-snug" style={{ color: 'var(--text)' }}>
+                      <h3
+                        className="font-display font-bold text-lg leading-snug"
+                        style={{ color: 'var(--text)' }}
+                      >
                         {item.title}
                       </h3>
                       <p className="text-xs font-medium mt-1" style={{ color: colorVar }}>
@@ -74,10 +79,13 @@ export function Achievements() {
                       </p>
                     </div>
 
-                    <p className="text-sm leading-relaxed mt-auto" style={{ color: 'var(--text-muted)' }}>
+                    <p
+                      className="text-sm leading-relaxed mt-auto"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
                       {item.description}
                     </p>
-                  </article>
+                  </SpotlightCard>
                 </Reveal>
               </li>
             );

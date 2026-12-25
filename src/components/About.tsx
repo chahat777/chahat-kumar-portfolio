@@ -3,6 +3,7 @@ import { SectionHeading } from './SectionHeading';
 import { Reveal } from './Reveal';
 import { educationData, focusPillars } from '../data/portfolioData';
 import { siteConfig } from '../config/siteConfig';
+import { SpotlightCard } from './motion/SpotlightCard';
 
 const pillarIcons = [Brain, Code2, Cloud, Trophy];
 
@@ -20,69 +21,65 @@ export function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Narrative */}
           <Reveal className="lg:col-span-7 flex flex-col gap-5">
-            <p className="text-base sm:text-[1.06rem] leading-[1.78]" style={{ color: 'var(--text-muted)' }}>
-              I&apos;m <strong className="font-semibold" style={{ color: 'var(--text)' }}>Chahat Kumar</strong>, a pre-final-year B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at <strong className="font-semibold" style={{ color: 'var(--text)' }}>COER University, Uttarakhand</strong> (2024–2028).
+            <p className="text-base sm:text-[1.06rem] leading-[1.8]" style={{ color: 'var(--text-muted)' }}>
+              I&apos;m <strong className="font-semibold" style={{ color: 'var(--text)' }}>Chahat Kumar</strong>, a pre-final-year B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at{' '}
+              <strong className="font-semibold" style={{ color: 'var(--text)' }}>COER University, Uttarakhand</strong> (2024–2028).
             </p>
-            <p className="text-base sm:text-[1.06rem] leading-[1.78]" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-base sm:text-[1.06rem] leading-[1.8]" style={{ color: 'var(--text-muted)' }}>
               My work revolves around practical problem solving: combining Python-based machine learning pipelines with clean full-stack web interfaces in React and Django, backed by relational databases and continuous learning across Google Cloud Platform. Through back-to-back internships in Artificial Intelligence and Full Stack Web Development at Codec Technologies, alongside national-level hackathons where I have earned 3 wins, I&apos;ve developed the habit of shipping structured, demonstrable solutions under real constraints.
             </p>
-            <p className="text-base sm:text-[1.06rem] leading-[1.78]" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-base sm:text-[1.06rem] leading-[1.8]" style={{ color: 'var(--text-muted)' }}>
               Beyond coursework and personal builds, I&apos;m committed to growing alongside other aspiring technologists. I stay active in developer ecosystems such as the NVIDIA Community and Google Cloud Arcade, continuously strengthening my depth in applied AI, cloud analytics, and modern software engineering.
             </p>
 
-            {/* NEXORA Founder Highlight Card */}
-            <div
-              className="mt-2 rounded-2xl p-5 sm:p-6 flex items-start gap-4 surface-card"
-              style={{
-                background: 'linear-gradient(135deg, color-mix(in oklab, var(--accent-blue) 9%, var(--surface)) 0%, color-mix(in oklab, var(--accent-violet) 7%, var(--surface)) 100%)',
-                borderColor: 'color-mix(in oklab, var(--accent-blue) 28%, var(--border))',
-              }}
-            >
-              <div
-                className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-                style={{
-                  background: 'color-mix(in oklab, var(--accent-blue) 16%, transparent)',
-                  color: 'var(--accent-blue)',
-                }}
-              >
-                <Rocket className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <h3 className="font-display font-bold text-base sm:text-lg" style={{ color: 'var(--text)' }}>
-                    Founder · NEXORA Career Hub
-                  </h3>
-                  <span
-                    className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full"
-                    style={{
-                      background: 'color-mix(in oklab, var(--accent-violet) 16%, transparent)',
-                      color: 'var(--accent-violet)',
-                    }}
-                  >
-                    Initiative
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-muted)' }}>
-                  Leading a student-focused career and learning initiative centered on clarity, skill growth, and helping peers navigate opportunities across technology and software engineering.
-                </p>
-                <a
-                  href={siteConfig.social.nexora}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-85"
-                  style={{ color: 'var(--accent-blue)' }}
+            {/* NEXORA Founder Animated Border Spotlight Card */}
+            <SpotlightCard className="animated-border-card mt-2 rounded-2xl p-5 sm:p-6 shadow-xl">
+              <div className="flex items-start gap-4">
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                  style={{
+                    background: 'color-mix(in oklab, var(--accent-blue) 16%, transparent)',
+                    color: 'var(--accent-blue)',
+                  }}
                 >
-                  Visit nexora-career-hub.xyz
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                  <Rocket className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 className="font-display font-bold text-base sm:text-lg" style={{ color: 'var(--text)' }}>
+                      Founder · NEXORA Career Hub
+                    </h3>
+                    <span
+                      className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full"
+                      style={{
+                        background: 'color-mix(in oklab, var(--accent-violet) 16%, transparent)',
+                        color: 'var(--accent-violet)',
+                      }}
+                    >
+                      Initiative
+                    </span>
+                  </div>
+                  <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-muted)' }}>
+                    Leading a student-focused career and learning initiative centered on clarity, skill growth, and helping peers navigate opportunities across technology and software engineering.
+                  </p>
+                  <a
+                    href={siteConfig.social.nexora}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-85"
+                    style={{ color: 'var(--accent-blue)' }}
+                  >
+                    Visit nexora-career-hub.xyz
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
-            </div>
+            </SpotlightCard>
           </Reveal>
 
           {/* Right Column: Education + Focus Summary */}
           <Reveal delay={0.1} className="lg:col-span-5 flex flex-col gap-5">
-            {/* Education Card */}
-            <article className="surface-card rounded-2xl p-6 sm:p-7">
+            <SpotlightCard as="article" className="surface-card rounded-2xl p-6 sm:p-7">
               <div className="flex items-center gap-3 mb-4">
                 <div
                   className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
@@ -136,10 +133,9 @@ export function About() {
                   ))}
                 </ul>
               </div>
-            </article>
+            </SpotlightCard>
 
-            {/* Quick Facts Card */}
-            <div className="surface-card rounded-2xl p-6">
+            <SpotlightCard className="surface-card rounded-2xl p-6">
               <p className="font-mono text-[11px] uppercase tracking-wider mb-3" style={{ color: 'var(--text-subtle)' }}>
                 Current Stage
               </p>
@@ -149,7 +145,7 @@ export function About() {
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                 Open to software engineering, AI/ML, full-stack, and cloud internships, collaborative builds, and hackathon teams.
               </p>
-            </div>
+            </SpotlightCard>
           </Reveal>
         </div>
 
@@ -160,7 +156,7 @@ export function About() {
             return (
               <li key={pillar.title}>
                 <Reveal delay={idx * 0.06} className="h-full">
-                  <div className="surface-card rounded-2xl p-5 h-full flex flex-col gap-3">
+                  <SpotlightCard className="surface-card rounded-2xl p-5 h-full flex flex-col gap-3 hover:-translate-y-0.5">
                     <div
                       className="w-10 h-10 rounded-xl flex items-center justify-center"
                       style={{
@@ -177,7 +173,7 @@ export function About() {
                     <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                       {pillar.description}
                     </p>
-                  </div>
+                  </SpotlightCard>
                 </Reveal>
               </li>
             );

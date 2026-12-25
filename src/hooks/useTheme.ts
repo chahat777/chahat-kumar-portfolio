@@ -24,7 +24,7 @@ function resolveScheme(scheme: 'light' | 'dark' | 'light dark'): ResolvedTheme {
 function syncThemeColorMeta(resolved: ResolvedTheme) {
   const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (themeMeta) {
-    themeMeta.content = resolved === 'dark' ? '#08090D' : '#F6F8FC';
+    themeMeta.content = resolved === 'dark' ? '#080A10' : '#F6F8FD';
   }
 }
 

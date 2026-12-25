@@ -14,6 +14,8 @@ import {
 import { SectionHeading } from './SectionHeading';
 import { Reveal } from './Reveal';
 import { siteConfig } from '../config/siteConfig';
+import { SpotlightCard } from './motion/SpotlightCard';
+import { Magnetic } from './motion/Magnetic';
 
 interface SubmittedPayload {
   name: string;
@@ -418,7 +420,7 @@ export function Contact() {
 
           {/* Accessible Contact Form Column */}
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="surface-card rounded-[1.75rem] p-6 sm:p-8">
+            <SpotlightCard className="surface-card rounded-[1.85rem] p-6 sm:p-8">
               <h3 className="font-display font-bold text-xl mb-1.5" style={{ color: 'var(--text)' }}>
                 Send a message
               </h3>
@@ -642,20 +644,22 @@ export function Contact() {
                 ) : null}
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <button
-                    type="submit"
-                    disabled={isSending}
-                    className="btn-primary-gradient inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold cursor-pointer disabled:opacity-70"
-                  >
-                    <Send className="w-4 h-4" aria-hidden="true" />
-                    {isSending ? 'Sending...' : 'Prepare Message'}
-                  </button>
+                  <Magnetic strength={0.18}>
+                    <button
+                      type="submit"
+                      disabled={isSending}
+                      className="btn-primary-gradient inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold cursor-pointer disabled:opacity-70"
+                    >
+                      <Send className="w-4 h-4" aria-hidden="true" />
+                      {isSending ? 'Sending...' : 'Prepare Message'}
+                    </button>
+                  </Magnetic>
                   <span className="text-xs" style={{ color: 'var(--text-subtle)' }}>
-                    Client-side validated · Zero exposed API keys
+                    Client-side validated · No automated email sent without backend
                   </span>
                 </div>
               </form>
-            </div>
+            </SpotlightCard>
           </Reveal>
         </div>
       </div>

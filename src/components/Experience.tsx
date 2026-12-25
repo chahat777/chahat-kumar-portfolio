@@ -1,14 +1,30 @@
+import { useRef } from 'react';
 import { Briefcase, Calendar, Trophy } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { SectionHeading } from './SectionHeading';
 import { Reveal } from './Reveal';
 import { experienceList } from '../data/portfolioData';
+import { SpotlightCard } from './motion/SpotlightCard';
 
 export function Experience() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 75%', 'end 60%'],
+  });
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
   return (
     <section
       id="experience"
       className="py-20 sm:py-28 relative"
-      style={{ background: 'color-mix(in oklab, var(--surface) 42%, var(--bg))' }}
+      style={{ background: 'color-mix(in oklab, var(--bg-alt) 85%, var(--bg))' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -18,13 +34,22 @@ export function Experience() {
           description="Practical exposure across AI/ML workflows, full-stack web engineering, digital outreach, and national-level hackathon builds."
         />
 
-        <div className="relative">
-          {/* Timeline vertical rail */}
+        <div ref={timelineRef} className="relative">
+          {/* Static background timeline rail */}
           <div
-            className="hidden md:block absolute left-6 top-3 bottom-3 w-px"
+            className="hidden md:block absolute left-6 top-3 bottom-3 w-[2px] rounded-full"
+            style={{ background: 'var(--border)' }}
+            aria-hidden="true"
+          />
+
+          {/* Scroll-linked animated glowing spine */}
+          <motion.div
+            className="hidden md:block absolute left-6 top-3 bottom-3 w-[2px] rounded-full origin-top"
             style={{
+              scaleY: prefersReducedMotion ? 1 : scaleY,
               background:
-                'linear-gradient(to bottom, var(--accent-blue), var(--accent-violet), transparent)',
+                'linear-gradient(to bottom, var(--accent-blue) 0%, var(--accent-violet) 65%, color-mix(in oklab, var(--accent-violet) 30%, transparent) 100%)',
+              boxShadow: '0 0 12px rgba(91, 140, 255, 0.5)',
             }}
             aria-hidden="true"
           />
@@ -34,21 +59,28 @@ export function Experience() {
               const isHackathon = item.type === 'Competitive Engineering';
               return (
                 <li key={item.id} className="relative md:pl-16">
-                  {/* Timeline node */}
-                  <div
-                    className="hidden md:flex absolute left-[11px] top-6 w-[26px] h-[26px] rounded-full items-center justify-center"
+                  {/* Glowing timeline node */}
+                  <motion.div
+                    initial={prefersReducedMotion ? { scale: 1, opacity: 1 } : { scale: 0.75, opacity: 0.4 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.4, delay: idx * 0.05 }}
+                    className="hidden md:flex absolute left-[10px] top-6 w-[30px] h-[30px] rounded-full items-center justify-center"
                     style={{
                       background: 'var(--bg)',
                       border: `2px solid ${isHackathon ? 'var(--accent-violet)' : 'var(--accent-blue)'}`,
                       color: isHackathon ? 'var(--accent-violet)' : 'var(--accent-blue)',
+                      boxShadow: `0 0 18px color-mix(in oklab, ${
+                        isHackathon ? 'var(--accent-violet)' : 'var(--accent-blue)'
+                      } 40%, transparent)`,
                     }}
                     aria-hidden="true"
                   >
-                    {isHackathon ? <Trophy className="w-3 h-3" /> : <Briefcase className="w-3 h-3" />}
-                  </div>
+                    {isHackathon ? <Trophy className="w-3.5 h-3.5" /> : <Briefcase className="w-3.5 h-3.5" />}
+                  </motion.div>
 
                   <Reveal delay={idx * 0.06}>
-                    <article className="surface-card rounded-2xl p-6 sm:p-7">
+                    <SpotlightCard as="article" className="surface-card rounded-2xl p-6 sm:p-7">
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
                         <div>
                           <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -64,7 +96,10 @@ export function Experience() {
                               {item.type}
                             </span>
                           </div>
-                          <h3 className="font-display font-bold text-xl leading-snug" style={{ color: 'var(--text)' }}>
+                          <h3
+                            className="font-display font-bold text-xl leading-snug"
+                            style={{ color: 'var(--text)' }}
+                          >
                             {item.role}
                           </h3>
                           <p className="text-sm font-medium mt-0.5" style={{ color: 'var(--text-muted)' }}>
@@ -85,7 +120,10 @@ export function Experience() {
                         </div>
                       </div>
 
-                      <p className="text-sm sm:text-[0.96rem] leading-relaxed mb-4" style={{ color: 'var(--text-muted)' }}>
+                      <p
+                        className="text-sm sm:text-[0.96rem] leading-relaxed mb-4"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
                         {item.summary}
                       </p>
 
@@ -112,7 +150,7 @@ export function Experience() {
                         {item.tags.map((tag) => (
                           <li
                             key={tag}
-                            className="font-mono text-[11px] px-2.5 py-1 rounded-md"
+                            className="font-mono text-[11px] px-2.5 py-1 rounded-md transition-colors hover:border-[var(--border-strong)]"
                             style={{
                               background: 'var(--surface-2)',
                               color: 'var(--text-subtle)',
@@ -123,7 +161,7 @@ export function Experience() {
                           </li>
                         ))}
                       </ul>
-                    </article>
+                    </SpotlightCard>
                   </Reveal>
                 </li>
               );

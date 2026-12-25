@@ -1,11 +1,18 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import {
   ArrowDownRight,
   ArrowRight,
   Award,
   Cloud,
   Download,
+  Eye,
   Github,
   Globe,
   Linkedin,
@@ -14,115 +21,209 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
-import { cyclingRoles } from '../data/portfolioData';
+import { AmbientCanvas } from './motion/AmbientCanvas';
+import { Magnetic } from './motion/Magnetic';
 
 interface HeroProps {
   onDownloadResume: () => void;
+  onPreviewResume: () => void;
 }
 
-export function Hero({ onDownloadResume }: HeroProps) {
+const heroRoles = ['AI/ML Developer', 'Full Stack Developer', 'Cloud Enthusiast'];
+const heroFirstName = 'CHAHAT';
+const heroLastName = 'KUMAR';
+
+export function Hero({ onDownloadResume, onPreviewResume }: HeroProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
   const [imageError, setImageError] = useState(false);
 
+  // Subtle scroll-linked parallax on the portrait frame and scroll cue fade
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 48]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 24]);
+  const scrollHintOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0]);
+
   useEffect(() => {
     if (prefersReducedMotion) return;
     const timer = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % cyclingRoles.length);
-    }, 3000);
+      setRoleIndex((prev) => (prev + 1) % heroRoles.length);
+    }, 2800);
     return () => window.clearInterval(timer);
   }, [prefersReducedMotion]);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (prefersReducedMotion || e.pointerType !== 'mouse' || !sectionRef.current || !glowRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    glowRef.current.style.transform = `translate3d(${x - 280}px, ${y - 280}px, 0)`;
+    glowRef.current.style.opacity = '1';
+  };
+
+  const handlePointerLeave = () => {
+    if (glowRef.current) {
+      glowRef.current.style.opacity = '0';
+    }
+  };
 
   const showProfileImage = Boolean(siteConfig.profileImageUrl && !imageError);
 
   return (
     <section
       id="top"
-      className="relative min-h-[100svh] flex items-center pt-28 pb-20 lg:pt-32 lg:pb-24 overflow-hidden"
+      ref={sectionRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="relative min-h-[100svh] flex flex-col justify-center pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden"
     >
-      {/* Abstract architectural technology background */}
+      {/* Layered Cinematic Ambient Backdrop */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div className="absolute inset-0 bg-grid-pattern opacity-90 [mask-image:radial-gradient(ellipse_78%_68%_at_50%_38%,#000_25%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-grid-pattern opacity-85 [mask-image:radial-gradient(ellipse_78%_68%_at_50%_40%,#000_22%,transparent_100%)]" />
+        <AmbientCanvas />
+
+        {/* Subtle mouse-responsive spotlight orb */}
         <div
-          className="ambient-orb absolute -top-28 left-[12%] w-[440px] h-[440px] sm:w-[620px] sm:h-[620px] rounded-full blur-[110px]"
+          ref={glowRef}
+          className="hidden md:block absolute top-0 left-0 w-[560px] h-[560px] rounded-full blur-[130px] opacity-0 transition-opacity duration-500 will-change-transform"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(91,140,255,0.22) 0%, rgba(152,117,255,0.12) 45%, transparent 72%)',
+          }}
+        />
+
+        <div
+          className="ambient-orb absolute -top-28 left-[8%] w-[420px] h-[420px] sm:w-[600px] sm:h-[600px] rounded-full blur-[120px]"
           style={{ background: 'var(--glow-blue)' }}
         />
         <div
-          className="ambient-orb-delayed absolute top-24 -right-24 w-[380px] h-[380px] sm:w-[540px] sm:h-[540px] rounded-full blur-[120px]"
+          className="ambient-orb-delayed absolute top-28 -right-24 w-[380px] h-[380px] sm:w-[540px] sm:h-[540px] rounded-full blur-[130px]"
           style={{ background: 'var(--glow-violet)' }}
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-32"
+          className="absolute inset-x-0 bottom-0 h-36"
           style={{ background: 'linear-gradient(to top, var(--bg), transparent)' }}
         />
       </div>
 
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Content */}
-          <div className="lg:col-span-7 flex flex-col items-start">
+          {/* Left Column: Kinetic Editorial Identity */}
+          <motion.div
+            style={{ y: contentY }}
+            className="lg:col-span-7 flex flex-col items-start"
+          >
+            {/* Status Pill */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-6"
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-medium mb-6"
               style={{
-                background: 'color-mix(in oklab, var(--accent-blue) 11%, var(--surface))',
+                background: 'color-mix(in oklab, var(--accent-blue) 10%, var(--surface))',
                 border: '1px solid color-mix(in oklab, var(--accent-blue) 28%, var(--border))',
                 color: 'var(--text)',
               }}
             >
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{ background: 'var(--accent-emerald)' }}
-                aria-hidden="true"
-              />
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                {!prefersReducedMotion ? (
+                  <span
+                    className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                    style={{ background: 'var(--accent-emerald)' }}
+                  />
+                ) : null}
+                <span
+                  className="relative inline-flex rounded-full h-2 w-2"
+                  style={{ background: 'var(--accent-emerald)' }}
+                />
+              </span>
               <span>Pre-final Year · B.Tech CSE (AI &amp; ML) · 2024–2028</span>
             </motion.div>
 
-            <motion.h1
+            {/* Monumental Staggered CHAHAT KUMAR Heading */}
+            <h1
               id="main-content"
               tabIndex={-1}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[2.4rem] sm:text-5xl xl:text-[3.75rem] font-extrabold tracking-[-0.035em] leading-[1.06] mb-6 focus:outline-none"
+              className="font-display font-extrabold tracking-[-0.045em] leading-[0.94] mb-5 focus:outline-none text-[clamp(2.85rem,7.2vw,5.4rem)]"
               style={{ color: 'var(--text)' }}
+              aria-label="Chahat Kumar"
             >
-              Building Intelligent Solutions{' '}
-              <span className="text-gradient">for a Smarter Digital World.</span>
-            </motion.h1>
+              <span className="block overflow-hidden pb-1" aria-hidden="true">
+                {heroFirstName.split('').map((char, idx) => (
+                  <motion.span
+                    key={`f-${idx}`}
+                    initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 42 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.55,
+                      delay: 0.04 + idx * 0.045,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="inline-block"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
+              <span className="block overflow-hidden pb-2" aria-hidden="true">
+                {heroLastName.split('').map((char, idx) => (
+                  <motion.span
+                    key={`l-${idx}`}
+                    initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 48 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.55,
+                      delay: 0.24 + idx * 0.048,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="inline-block text-gradient"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
+            </h1>
 
-            {/* Name + Animated Role */}
+            {/* Animated Role Cycling */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.12 }}
-              className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-5 text-base sm:text-lg"
+              transition={{ duration: 0.45, delay: 0.38 }}
+              className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4 text-base sm:text-lg"
             >
-              <span className="font-display font-bold" style={{ color: 'var(--text)' }}>
-                {siteConfig.name}
+              <span
+                className="font-mono text-xs sm:text-sm uppercase tracking-[0.16em]"
+                style={{ color: 'var(--text-subtle)' }}
+              >
+                Role
               </span>
-              <span style={{ color: 'var(--text-subtle)' }} aria-hidden="true">
-                /
-              </span>
-              <span className="inline-flex items-center min-h-[1.75rem] overflow-hidden" aria-live="off">
+              <span
+                className="w-6 h-px"
+                style={{ background: 'linear-gradient(90deg, var(--accent-blue), var(--accent-violet))' }}
+                aria-hidden="true"
+              />
+              <span className="inline-flex items-center min-h-[1.85rem] overflow-hidden" aria-live="off">
                 {prefersReducedMotion ? (
-                  <span className="font-mono text-sm sm:text-[0.95rem] font-medium" style={{ color: 'var(--accent-blue)' }}>
-                    AI/ML Developer · Full Stack · Cloud
+                  <span className="font-mono text-sm sm:text-base font-semibold" style={{ color: 'var(--accent-blue)' }}>
+                    AI/ML Developer · Full Stack Developer · Cloud Enthusiast
                   </span>
                 ) : (
                   <AnimatePresence mode="wait">
                     <motion.span
-                      key={cyclingRoles[roleIndex]}
-                      initial={{ opacity: 0, y: 8 }}
+                      key={heroRoles[roleIndex]}
+                      initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      className="font-mono text-sm sm:text-[0.95rem] font-medium inline-block"
+                      exit={{ opacity: 0, y: -12 }}
+                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className="font-mono text-sm sm:text-base font-semibold inline-block"
                       style={{ color: 'var(--accent-blue)' }}
                     >
-                      {cyclingRoles[roleIndex]}
+                      {heroRoles[roleIndex]}
                     </motion.span>
                   </AnimatePresence>
                 )}
@@ -132,14 +233,29 @@ export function Hero({ onDownloadResume }: HeroProps) {
               </span>
             </motion.div>
 
+            {/* Editorial Value Statement */}
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.18 }}
-              className="text-base sm:text-[1.08rem] leading-[1.7] max-w-2xl mb-8"
+              transition={{ duration: 0.5, delay: 0.44 }}
+              className="text-lg sm:text-xl font-display font-semibold tracking-tight mb-3"
+              style={{ color: 'var(--text)' }}
+            >
+              Building Intelligent Solutions for a Smarter Digital World.
+            </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              className="text-sm sm:text-[1.02rem] leading-[1.72] max-w-xl mb-8"
               style={{ color: 'var(--text-muted)' }}
             >
-              Computer Science undergraduate at <strong className="font-semibold" style={{ color: 'var(--text)' }}>COER University, Uttarakhand</strong> focused on turning applied machine learning, full-stack web engineering, and Google Cloud fundamentals into clean, dependable software. Founder of{' '}
+              Computer Science undergraduate at{' '}
+              <strong className="font-semibold" style={{ color: 'var(--text)' }}>
+                COER University, Uttarakhand
+              </strong>{' '}
+              crafting applied AI/ML systems, full-stack web apps, and Google Cloud solutions. Founder of{' '}
               <a
                 href={siteConfig.social.nexora}
                 target="_blank"
@@ -149,41 +265,55 @@ export function Hero({ onDownloadResume }: HeroProps) {
               >
                 NEXORA Career Hub
               </a>{' '}
-              and a 3× hackathon winner driven by practical problem solving.
+              and a 3× hackathon winner.
             </motion.p>
 
-            {/* Primary CTA Buttons */}
+            {/* Magnetic CTA Controls */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.24 }}
-              className="flex flex-wrap items-center gap-3.5 mb-9"
+              transition={{ duration: 0.5, delay: 0.56 }}
+              className="flex flex-wrap items-center gap-3 mb-9"
             >
-              <a
-                href="#projects"
-                className="btn-primary-gradient inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold"
-              >
-                View My Projects
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+              <Magnetic strength={0.2}>
+                <a
+                  href="#projects"
+                  className="btn-primary-gradient inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold"
+                >
+                  View My Projects
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </Magnetic>
+
+              <Magnetic strength={0.16}>
+                <button
+                  type="button"
+                  onClick={onDownloadResume}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all hover:border-[var(--border-strong)] cursor-pointer"
+                  style={{
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border-strong)',
+                    color: 'var(--text)',
+                  }}
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  Download Resume
+                </button>
+              </Magnetic>
 
               <button
                 type="button"
-                onClick={onDownloadResume}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all hover:-translate-y-0.5 cursor-pointer"
-                style={{
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border-strong)',
-                  color: 'var(--text)',
-                }}
+                onClick={onPreviewResume}
+                className="inline-flex items-center gap-1.5 px-3.5 py-3 rounded-xl text-sm font-medium transition-colors hover:text-[var(--text)] cursor-pointer"
+                style={{ color: 'var(--text-muted)' }}
               >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                Download Resume
+                <Eye className="w-4 h-4" aria-hidden="true" />
+                Preview CV
               </button>
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-3 rounded-xl text-sm font-medium transition-colors hover:text-[var(--text)]"
                 style={{ color: 'var(--text-muted)' }}
               >
                 Let&apos;s Connect
@@ -191,49 +321,57 @@ export function Hero({ onDownloadResume }: HeroProps) {
               </a>
             </motion.div>
 
-            {/* Verified Social Strip + Location */}
+            {/* Social Strip + Location */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 0.32 }}
-              className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-6 w-full"
+              transition={{ duration: 0.55, delay: 0.62 }}
+              className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-6 w-full max-w-xl"
               style={{ borderTop: '1px solid var(--border)' }}
             >
               <div className="flex items-center gap-2">
-                <a
-                  href={siteConfig.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Chahat Kumar on GitHub"
-                  className="icon-link w-9 h-9 rounded-lg inline-flex items-center justify-center"
-                >
-                  <Github className="w-4 h-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={siteConfig.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Chahat Kumar on LinkedIn"
-                  className="icon-link w-9 h-9 rounded-lg inline-flex items-center justify-center"
-                >
-                  <Linkedin className="w-4 h-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={siteConfig.social.googleDeveloper}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Chahat Kumar Google Developer Profile"
-                  className="icon-link w-9 h-9 rounded-lg inline-flex items-center justify-center"
-                >
-                  <Globe className="w-4 h-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={siteConfig.social.email}
-                  aria-label="Email Chahat Kumar"
-                  className="icon-link w-9 h-9 rounded-lg inline-flex items-center justify-center"
-                >
-                  <Mail className="w-4 h-4" aria-hidden="true" />
-                </a>
+                <Magnetic strength={0.28}>
+                  <a
+                    href={siteConfig.social.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chahat Kumar on GitHub"
+                    className="icon-link w-9 h-9 rounded-lg inline-flex items-center justify-center"
+                  >
+                    <Github className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </Magnetic>
+                <Magnetic strength={0.28}>
+                  <a
+                    href={siteConfig.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chahat Kumar on LinkedIn"
+                    className="icon-link w-9 h-9 rounded-lg inline-flex items-center justify-center"
+                  >
+                    <Linkedin className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </Magnetic>
+                <Magnetic strength={0.28}>
+                  <a
+                    href={siteConfig.social.googleDeveloper}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chahat Kumar Google Developer Profile"
+                    className="icon-link w-9 h-9 rounded-lg inline-flex items-center justify-center"
+                  >
+                    <Globe className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </Magnetic>
+                <Magnetic strength={0.28}>
+                  <a
+                    href={siteConfig.social.email}
+                    aria-label="Email Chahat Kumar"
+                    className="icon-link w-9 h-9 rounded-lg inline-flex items-center justify-center"
+                  >
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </Magnetic>
               </div>
 
               <span
@@ -244,111 +382,93 @@ export function Hero({ onDownloadResume }: HeroProps) {
                 {siteConfig.location}
               </span>
             </motion.div>
-          </div>
+          </motion.div>
 
-          {/* Right Column: Editorial Profile Portrait Frame */}
+          {/* Right Column: Cinematic Executive Portrait Frame */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 18 }}
+            style={{ y: portraitY }}
+            initial={{ opacity: 0, scale: 0.94, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.72, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[380px]">
-              {/* Subtle glowing gradient frame behind portrait */}
+            <div className="relative w-full max-w-[392px]">
+              {/* Subtle geometric halo ring behind card */}
               <div
-                className="absolute -inset-1 rounded-[2rem] opacity-55 blur-xl pointer-events-none"
+                className="pointer-events-none absolute -inset-4 rounded-[2.5rem] opacity-55 blur-2xl"
                 style={{
-                  background: 'linear-gradient(145deg, rgba(59,130,246,0.45), rgba(139,92,246,0.35), transparent 72%)',
+                  background:
+                    'linear-gradient(145deg, rgba(91,140,255,0.38), rgba(152,117,255,0.28), transparent 72%)',
                 }}
                 aria-hidden="true"
               />
 
-              <div
-                className="relative rounded-[1.75rem] p-4 sm:p-5 overflow-hidden surface-card"
-                style={{
-                  border: '1px solid var(--border-strong)',
-                }}
-              >
+              <div className="animated-border-card relative rounded-[1.85rem] p-4 sm:p-5 overflow-hidden shadow-2xl">
                 {/* Top technical bar */}
-                <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px]" style={{ color: 'var(--text-subtle)' }}>
-                    <span className="w-2 h-2 rounded-full" style={{ background: 'var(--accent-blue)' }} aria-hidden="true" />
-                    profile.portrait
+                <div className="flex items-center justify-between mb-3.5">
+                  <span
+                    className="inline-flex items-center gap-2 font-mono text-[11px]"
+                    style={{ color: 'var(--text-subtle)' }}
+                  >
+                    <span
+                      className="w-2 h-2 rounded-full"
+                      style={{ background: 'var(--accent-blue)' }}
+                      aria-hidden="true"
+                    />
+                    chahat.kumar
                   </span>
                   <span
-                    className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full"
+                    className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full"
                     style={{
                       background: 'var(--surface-2)',
                       color: 'var(--text-muted)',
                       border: '1px solid var(--border)',
                     }}
                   >
-                    2024–2028
+                    B.Tech 24–28
                   </span>
                 </div>
 
-                {/* Portrait / Monogram Placeholder */}
+                {/* Executive Portrait */}
                 <div
-                  className="relative aspect-[4/4.4] rounded-2xl overflow-hidden flex flex-col items-center justify-center"
+                  className="relative aspect-[4/4.4] rounded-2xl overflow-hidden flex flex-col items-center justify-center group"
                   style={{
-                    background: 'linear-gradient(160deg, color-mix(in oklab, var(--accent-blue) 12%, var(--surface-2)) 0%, var(--surface-2) 55%, color-mix(in oklab, var(--accent-violet) 14%, var(--surface-2)) 100%)',
+                    background: 'var(--surface-2)',
                     border: '1px solid var(--border)',
                   }}
                 >
                   {showProfileImage ? (
-                    <img
-                      src={siteConfig.profileImageUrl!}
-                      alt="Portrait of Chahat Kumar"
-                      width={800}
-                      height={880}
-                      loading="eager"
-                      decoding="async"
-                      onError={() => setImageError(true)}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  ) : (
                     <>
+                      <img
+                        src={siteConfig.profileImageUrl!}
+                        alt="Portrait of Chahat Kumar wearing a tailored black formal blazer"
+                        width={800}
+                        height={880}
+                        loading="eager"
+                        decoding="async"
+                        onError={() => setImageError(true)}
+                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
                       <div
-                        className="absolute inset-0 bg-grid-pattern opacity-70"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
+                        style={{
+                          background:
+                            'linear-gradient(to top, rgba(8,10,16,0.52) 0%, transparent 100%)',
+                        }}
                         aria-hidden="true"
                       />
-                      <svg
-                        viewBox="0 0 320 320"
-                        className="absolute inset-0 w-full h-full opacity-30"
-                        aria-hidden="true"
-                      >
-                        <circle cx="160" cy="146" r="108" fill="none" stroke="url(#heroRing)" strokeWidth="1" strokeDasharray="5 6" />
-                        <circle cx="160" cy="146" r="78" fill="none" stroke="url(#heroRing)" strokeWidth="0.9" />
-                        <defs>
-                          <linearGradient id="heroRing" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stopColor="#60A5FA" />
-                            <stop offset="100%" stopColor="#A78BFA" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-
-                      <div className="relative z-10 flex flex-col items-center text-center px-6">
-                        <div
-                          className="w-28 h-28 rounded-3xl flex items-center justify-center font-display text-4xl font-extrabold tracking-tight text-white shadow-2xl mb-5"
-                          style={{
-                            background: 'linear-gradient(135deg, #2563EB 0%, #4F46E5 55%, #8B5CF6 100%)',
-                            boxShadow: '0 20px 50px -15px rgba(79, 70, 229, 0.55)',
-                          }}
-                        >
-                          {siteConfig.initials}
-                        </div>
-                        <p className="font-display text-lg font-bold tracking-tight" style={{ color: 'var(--text)' }}>
-                          {siteConfig.name}
-                        </p>
-                        <p className="text-xs mt-1 max-w-[220px]" style={{ color: 'var(--text-muted)' }}>
-                          Profile photo placeholder · Add <code className="font-mono text-[11px]">public/profile.jpg</code>
-                        </p>
-                      </div>
                     </>
+                  ) : (
+                    <div
+                      className="w-28 h-28 rounded-3xl flex items-center justify-center font-display text-4xl font-extrabold text-white"
+                      style={{ background: 'linear-gradient(135deg, #5B8CFF, #9875FF)' }}
+                    >
+                      {siteConfig.initials}
+                    </div>
                   )}
                 </div>
 
-                {/* Verified compact credential strip inside card */}
+                {/* Verified compact credential strip */}
                 <div className="grid grid-cols-3 gap-2 mt-4">
                   <div
                     className="rounded-xl px-2.5 py-2.5 text-center"
@@ -395,6 +515,26 @@ export function Hero({ onDownloadResume }: HeroProps) {
           </motion.div>
         </div>
       </div>
+
+      {/* Elegant Animated Scroll Indicator */}
+      <motion.a
+        href="#about"
+        style={{ opacity: scrollHintOpacity, color: 'var(--text-subtle)' }}
+        className="hidden sm:flex flex-col items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-mono uppercase tracking-[0.2em] transition-colors hover:text-[var(--text)]"
+        aria-label="Scroll to About section"
+      >
+        <span>Scroll</span>
+        <span
+          className="w-5 h-8 rounded-full flex justify-center pt-1.5"
+          style={{ border: '1.5px solid var(--border-strong)' }}
+          aria-hidden="true"
+        >
+          <span
+            className="scroll-indicator-dot w-1 h-1.5 rounded-full"
+            style={{ background: 'var(--accent-blue)' }}
+          />
+        </span>
+      </motion.a>
     </section>
   );
 }

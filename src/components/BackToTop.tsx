@@ -30,7 +30,7 @@ export function BackToTop() {
           transition={{ duration: 0.2 }}
           className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full inline-flex items-center justify-center shadow-lg cursor-pointer transition-transform hover:-translate-y-0.5"
           style={{
-            background: 'linear-gradient(135deg, #2563EB, #7C3AED)',
+            background: 'linear-gradient(135deg, #5B8CFF, #9875FF)',
             color: '#FFFFFF',
             border: '1px solid rgba(255,255,255,0.2)',
           }}

@@ -3,6 +3,9 @@ import { SectionHeading } from './SectionHeading';
 import { Reveal } from './Reveal';
 import { cloudHighlights } from '../data/portfolioData';
 import { siteConfig } from '../config/siteConfig';
+import { SpotlightCard } from './motion/SpotlightCard';
+import { AnimatedCounter } from './motion/AnimatedCounter';
+import { Magnetic } from './motion/Magnetic';
 
 const areaIcons = [Database, HeartPulse, Trophy, Sparkles];
 
@@ -11,11 +14,11 @@ export function CloudSection() {
     <section
       id="cloud"
       className="py-20 sm:py-28 relative overflow-hidden"
-      style={{ background: 'color-mix(in oklab, var(--surface) 44%, var(--bg))' }}
+      style={{ background: 'color-mix(in oklab, var(--bg-alt) 85%, var(--bg))' }}
     >
-      {/* Subtle cloud radial accent */}
+      {/* Subtle ambient cloud glow */}
       <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[420px] rounded-full blur-[130px] opacity-40"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[440px] rounded-full blur-[140px] opacity-35"
         style={{ background: 'linear-gradient(120deg, var(--glow-blue), var(--glow-violet))' }}
         aria-hidden="true"
       />
@@ -29,16 +32,9 @@ export function CloudSection() {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Primary Credential Card */}
+          {/* Primary Animated-Border Credential Card */}
           <Reveal className="lg:col-span-5">
-            <div
-              className="surface-card rounded-[1.75rem] p-7 sm:p-8 h-full flex flex-col justify-between relative overflow-hidden"
-              style={{
-                background:
-                  'linear-gradient(160deg, color-mix(in oklab, var(--accent-blue) 12%, var(--surface)) 0%, var(--surface) 60%, color-mix(in oklab, var(--accent-violet) 12%, var(--surface)) 100%)',
-                borderColor: 'color-mix(in oklab, var(--accent-blue) 34%, var(--border))',
-              }}
-            >
+            <SpotlightCard className="animated-border-card rounded-[1.85rem] p-7 sm:p-8 h-full flex flex-col justify-between shadow-2xl">
               <div>
                 <div className="flex items-center justify-between gap-3 mb-8">
                   <div
@@ -63,30 +59,34 @@ export function CloudSection() {
                 </div>
 
                 <div className="mb-3">
-                  <span className="font-display text-5xl sm:text-6xl font-extrabold tracking-tight tabular-nums text-gradient">
-                    {cloudHighlights.points}
-                  </span>
+                  <AnimatedCounter
+                    value={5945}
+                    suffix="+"
+                    className="font-display text-5xl sm:text-6xl font-extrabold tracking-tight text-gradient"
+                  />
                 </div>
                 <h3 className="font-display font-bold text-xl mb-1.5" style={{ color: 'var(--text)' }}>
                   {cloudHighlights.pointsLabel}
                 </h3>
-                <p className="text-sm mb-6" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-sm leading-relaxed mb-6" style={{ color: 'var(--text-muted)' }}>
                   {cloudHighlights.pointsNote}. Earned through sustained hands-on quests across cloud infrastructure, analytical SQL, APIs, and AI learning paths.
                 </p>
               </div>
 
               <div className="pt-5" style={{ borderTop: '1px solid var(--border)' }}>
-                <a
-                  href={siteConfig.social.googleDeveloper}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary-gradient inline-flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-sm font-semibold"
-                >
-                  Open Google Developer Profile
-                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                </a>
+                <Magnetic strength={0.14} className="w-full flex">
+                  <a
+                    href={siteConfig.social.googleDeveloper}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary-gradient inline-flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-sm font-semibold"
+                  >
+                    Open Google Developer Profile
+                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </Magnetic>
               </div>
-            </div>
+            </SpotlightCard>
           </Reveal>
 
           {/* 2x2 Cloud Focus Grid */}
@@ -96,7 +96,7 @@ export function CloudSection() {
               return (
                 <li key={area.title} className="h-full">
                   <Reveal delay={idx * 0.06} className="h-full">
-                    <div className="surface-card rounded-2xl p-6 h-full flex flex-col gap-3">
+                    <SpotlightCard className="surface-card rounded-2xl p-6 h-full flex flex-col gap-3">
                       <div className="flex items-center justify-between gap-2">
                         <div
                           className="w-10 h-10 rounded-xl flex items-center justify-center"
@@ -125,7 +125,7 @@ export function CloudSection() {
                       <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                         {area.description}
                       </p>
-                    </div>
+                    </SpotlightCard>
                   </Reveal>
                 </li>
               );

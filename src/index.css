@@ -9,47 +9,56 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Registered property for smooth animated gradient borders */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 /* =========================================================
-   ROOT COLOR-SCHEME & DESIGN TOKENS (Modern Web Guidance)
-   Uses CSS color-scheme synced with <meta name="color-scheme">
-   and light-dark() with safe fallback values.
+   ROOT COLOR-SCHEME & CINEMATIC DESIGN TOKENS
+   Synced with <meta name="color-scheme"> and light-dark()
    ========================================================= */
 :root {
   color-scheme: light dark;
 
-  /* Raw light & dark palettes */
-  --bg-light: #f6f8fc;
-  --bg-dark: #08090d;
+  /* Raw Light & Dark Palettes */
+  --bg-light: #f6f8fd;
+  --bg-dark: #080a10;
+
+  --bg-alt-light: #edf1fa;
+  --bg-alt-dark: #0d111b;
 
   --surface-light: #ffffff;
-  --surface-dark: #0e1118;
+  --surface-dark: #121827;
 
-  --surface-2-light: #eef2f8;
-  --surface-2-dark: #141824;
+  --surface-2-light: #eef2fa;
+  --surface-2-dark: #171f33;
 
-  --glass-light: rgba(255, 255, 255, 0.92);
-  --glass-dark: rgba(8, 9, 13, 0.9);
+  --glass-light: rgba(246, 248, 253, 0.9);
+  --glass-dark: rgba(8, 10, 16, 0.86);
 
-  --border-light: rgba(15, 23, 42, 0.1);
-  --border-dark: rgba(255, 255, 255, 0.09);
+  --border-light: rgba(15, 23, 42, 0.09);
+  --border-dark: rgba(245, 247, 255, 0.085);
 
-  --border-strong-light: rgba(15, 23, 42, 0.2);
-  --border-strong-dark: rgba(255, 255, 255, 0.18);
+  --border-strong-light: rgba(15, 23, 42, 0.18);
+  --border-strong-dark: rgba(245, 247, 255, 0.17);
 
   --text-light: #0b1120;
-  --text-dark: #f4f6fb;
+  --text-dark: #f5f7ff;
 
   --text-muted-light: #475569;
-  --text-muted-dark: #a2acc0;
+  --text-muted-dark: #a0a8ba;
 
   --text-subtle-light: #64748b;
-  --text-subtle-dark: #7d879d;
+  --text-subtle-dark: #7d869c;
 
   --accent-blue-light: #2563eb;
-  --accent-blue-dark: #60a5fa;
+  --accent-blue-dark: #5b8cff;
 
   --accent-violet-light: #7c3aed;
-  --accent-violet-dark: #a78bfa;
+  --accent-violet-dark: #9875ff;
 
   --accent-emerald-light: #059669;
   --accent-emerald-dark: #34d399;
@@ -58,21 +67,24 @@
   --accent-danger-dark: #f87171;
 
   --grid-line-light: rgba(15, 23, 42, 0.045);
-  --grid-line-dark: rgba(255, 255, 255, 0.038);
+  --grid-line-dark: rgba(245, 247, 255, 0.036);
 
-  --glow-blue-light: rgba(37, 99, 235, 0.14);
-  --glow-blue-dark: rgba(59, 130, 246, 0.22);
+  --glow-blue-light: rgba(37, 99, 235, 0.13);
+  --glow-blue-dark: rgba(91, 140, 255, 0.2);
 
   --glow-violet-light: rgba(124, 58, 237, 0.11);
-  --glow-violet-dark: rgba(139, 92, 246, 0.2);
+  --glow-violet-dark: rgba(152, 117, 255, 0.18);
 
-  --shadow-card-light: 0 12px 36px -18px rgba(15, 23, 42, 0.14);
-  --shadow-card-dark: 0 24px 60px -28px rgba(0, 0, 0, 0.78);
+  --spotlight-light: rgba(37, 99, 235, 0.08);
+  --spotlight-dark: rgba(91, 140, 255, 0.13);
 
-  --scrollbar-track-light: #eef2f8;
-  --scrollbar-track-dark: #0e1118;
+  --shadow-card-light: 0 14px 40px -20px rgba(15, 23, 42, 0.13);
+  --shadow-card-dark: 0 28px 64px -30px rgba(0, 0, 0, 0.82);
+
+  --scrollbar-track-light: #edf1fa;
+  --scrollbar-track-dark: #0d111b;
   --scrollbar-thumb-light: #64748b;
-  --scrollbar-thumb-dark: #4b556b;
+  --scrollbar-thumb-dark: #3c4661;
 
   /* Map explicit <meta name="color-scheme"> override back to CSS property */
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -84,6 +96,7 @@
 
   /* Fallbacks for browsers without light-dark() */
   --bg: var(--bg-dark);
+  --bg-alt: var(--bg-alt-dark);
   --surface: var(--surface-dark);
   --surface-2: var(--surface-2-dark);
   --glass: var(--glass-dark);
@@ -99,12 +112,14 @@
   --grid-line: var(--grid-line-dark);
   --glow-blue: var(--glow-blue-dark);
   --glow-violet: var(--glow-violet-dark);
+  --spotlight: var(--spotlight-dark);
   --shadow-card: var(--shadow-card-dark);
   --scrollbar-track: var(--scrollbar-track-dark);
   --scrollbar-thumb: var(--scrollbar-thumb-dark);
 
   @supports (color: light-dark(white, black)) {
     --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --bg-alt: light-dark(var(--bg-alt-light), var(--bg-alt-dark));
     --surface: light-dark(var(--surface-light), var(--surface-dark));
     --surface-2: light-dark(var(--surface-2-light), var(--surface-2-dark));
     --glass: light-dark(var(--glass-light), var(--glass-dark));
@@ -120,6 +135,7 @@
     --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
     --glow-blue: light-dark(var(--glow-blue-light), var(--glow-blue-dark));
     --glow-violet: light-dark(var(--glow-violet-light), var(--glow-violet-dark));
+    --spotlight: light-dark(var(--spotlight-light), var(--spotlight-dark));
     --shadow-card: light-dark(var(--shadow-card-light), var(--shadow-card-dark));
     --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
     --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
@@ -149,11 +165,11 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.028em;
 }
 
 ::selection {
-  background-color: color-mix(in oklab, var(--accent-blue) 32%, transparent);
+  background-color: color-mix(in oklab, var(--accent-blue) 35%, transparent);
   color: var(--text);
 }
 
@@ -176,6 +192,21 @@ h1, h2, h3, h4, h5, h6 {
 :where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2.5px solid var(--accent-blue);
   outline-offset: 3px;
+}
+
+/* Subtle cinematic film grain overlay (zero layout impact) */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .film-grain {
+  opacity: 0.012;
 }
 
 /* =========================================================
@@ -215,8 +246,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .glass-panel {
   background: var(--glass);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
 }
 
@@ -224,48 +255,134 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .surface-card:hover {
   border-color: var(--border-strong);
 }
 
+/* Interactive cursor-tracked radial spotlight overlay */
+.spotlight-surface {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    var(--spotlight),
+    transparent 65%
+  );
+  z-index: 1;
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
+.spotlight-surface > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Animated rotating border sheen for flagship / featured cards */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rotate-border-angle {
+    to {
+      --border-angle: 360deg;
+    }
+  }
+
+  .animated-border-card {
+    position: relative;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(135deg, color-mix(in oklab, var(--accent-blue) 6%, var(--surface)) 0%, var(--surface) 52%, color-mix(in oklab, var(--accent-violet) 6%, var(--surface)) 100%) padding-box,
+      conic-gradient(
+        from var(--border-angle),
+        var(--border) 0%,
+        color-mix(in oklab, var(--accent-blue) 58%, transparent) 16%,
+        color-mix(in oklab, var(--accent-violet) 62%, transparent) 30%,
+        var(--border) 48%,
+        var(--border) 100%
+      ) border-box;
+    animation: rotate-border-angle 9s linear infinite;
+  }
+}
+
 .icon-link {
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-muted);
-  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.25s ease;
 }
 
 .icon-link:hover {
   color: var(--accent-blue);
-  border-color: color-mix(in oklab, var(--accent-blue) 45%, var(--border-strong));
+  border-color: color-mix(in oklab, var(--accent-blue) 50%, var(--border-strong));
+  box-shadow: 0 8px 24px -12px color-mix(in oklab, var(--accent-blue) 55%, transparent);
   transform: translateY(-1px);
 }
 
 .text-gradient {
-  background: linear-gradient(115deg, var(--accent-blue) 0%, var(--accent-violet) 60%, #c084fc 100%);
+  background: linear-gradient(115deg, var(--accent-blue) 0%, var(--accent-violet) 58%, #c4b5fd 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .btn-primary-gradient {
-  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 52%, #7c3aed 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3b76f6 0%, #5b8cff 42%, #9875ff 100%);
   color: #ffffff;
-  box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.55);
+  box-shadow: 0 12px 32px -12px rgba(91, 140, 255, 0.58);
   transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
 }
 
+.btn-primary-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-primary-gradient:hover::after {
+  transform: translateX(110%);
+}
+
 .btn-primary-gradient:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 14px 36px -10px rgba(99, 102, 241, 0.72);
-  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 16px 40px -10px rgba(120, 117, 255, 0.72);
 }
 
 .btn-primary-gradient:active {
-  transform: translateY(0);
+  transform: scale(0.98);
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border-strong) 25%,
+    color-mix(in oklab, var(--accent-blue) 35%, var(--border-strong)) 50%,
+    var(--border-strong) 75%,
+    transparent 100%
+  );
+  opacity: 0.65;
 }
 
 .tabular-nums {
@@ -303,13 +420,13 @@ h1, h2, h3, h4, h5, h6 {
   top: 0;
   left: 0;
   width: 100%;
-  height: 3px;
+  height: 2.5px;
   z-index: 60;
   pointer-events: none;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 60%, #c084fc 100%);
-  box-shadow: 0 0 12px rgba(96, 165, 250, 0.45);
+  background: linear-gradient(90deg, #5b8cff 0%, #9875ff 60%, #c4b5fd 100%);
+  box-shadow: 0 0 14px rgba(91, 140, 255, 0.55);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -330,25 +447,44 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Subtle ambient halo animation (compositor-only, opt-in) */
+/* Subtle ambient halo & scroll-cue animations (compositor-only, opt-in) */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes ambient-float {
     0%, 100% {
       transform: translate3d(0, 0, 0) scale(1);
     }
     50% {
-      transform: translate3d(0, -14px, 0) scale(1.03);
+      transform: translate3d(0, -16px, 0) scale(1.04);
+    }
+  }
+
+  @keyframes scroll-dot {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    70% {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 0;
     }
   }
 
   .ambient-orb {
-    animation: ambient-float 11s ease-in-out infinite;
+    animation: ambient-float 12s ease-in-out infinite;
     will-change: transform;
   }
 
   .ambient-orb-delayed {
-    animation: ambient-float 14s ease-in-out infinite reverse;
+    animation: ambient-float 15s ease-in-out infinite reverse;
     will-change: transform;
+  }
+
+  .scroll-indicator-dot {
+    animation: scroll-dot 2s ease-in-out infinite;
   }
 }
 
@@ -358,14 +494,14 @@ h1, h2, h3, h4, h5, h6 {
 dialog.portfolio-dialog {
   padding: 0;
   border: 1px solid var(--border-strong);
-  border-radius: 1.25rem;
+  border-radius: 1.35rem;
   background: var(--surface);
   color: var(--text);
-  max-width: min(760px, calc(100vw - 2rem));
+  max-width: min(820px, calc(100vw - 2rem));
   width: 100%;
-  max-height: min(88vh, 900px);
+  max-height: min(90vh, 920px);
   margin: auto;
-  box-shadow: 0 32px 90px -24px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 36px 100px -24px rgba(0, 0, 0, 0.72);
   overflow: auto;
 }
 
@@ -374,9 +510,9 @@ dialog.portfolio-dialog:modal {
 }
 
 dialog.portfolio-dialog::backdrop {
-  background: rgba(4, 6, 12, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(5, 7, 13, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -384,12 +520,12 @@ dialog.portfolio-dialog::backdrop {
 @media (prefers-reduced-motion: no-preference) {
   dialog.portfolio-dialog {
     opacity: 0;
-    transform: translateY(14px) scale(0.98);
+    transform: translateY(16px) scale(0.975);
     transition:
-      opacity 0.22s ease-out,
-      transform 0.22s ease-out,
-      display 0.22s,
-      overlay 0.22s;
+      opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.24s,
+      overlay 0.24s;
     transition-behavior: allow-discrete;
   }
 
@@ -401,7 +537,7 @@ dialog.portfolio-dialog::backdrop {
   @starting-style {
     dialog.portfolio-dialog[open] {
       opacity: 0;
-      transform: translateY(14px) scale(0.98);
+      transform: translateY(16px) scale(0.975);
     }
   }
 }
@@ -412,8 +548,8 @@ dialog.portfolio-dialog::backdrop {
 .form-control {
   width: 100%;
   min-height: 48px;
-  padding: 0.75rem 0.95rem;
-  border-radius: 0.8rem;
+  padding: 0.78rem 0.98rem;
+  border-radius: 0.85rem;
   border: 1px solid var(--border-strong);
   background: var(--surface-2);
   color: var(--text);
@@ -459,9 +595,16 @@ dialog.portfolio-dialog::backdrop {
 @media (forced-colors: active) {
   .glass-panel,
   .surface-card,
+  .animated-border-card,
   .btn-primary-gradient,
   dialog.portfolio-dialog {
     border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .film-grain,
+  .spotlight-surface::before {
+    display: none;
   }
 
   .text-gradient {
