@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Briefcase, Calendar, Trophy } from 'lucide-react';
+import { Briefcase, Calendar, Megaphone, Trophy } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { SectionHeading } from './SectionHeading';
 import { Reveal } from './Reveal';
@@ -57,6 +57,12 @@ export function Experience() {
           <ol className="flex flex-col gap-6">
             {experienceList.map((item, idx) => {
               const isHackathon = item.type === 'Competitive Engineering';
+              const isLeadership = item.type === 'Leadership';
+              const accent = isHackathon
+                ? 'var(--accent-violet)'
+                : isLeadership
+                  ? 'var(--accent-emerald)'
+                  : 'var(--accent-blue)';
               return (
                 <li key={item.id} className="relative md:pl-16">
                   {/* Glowing timeline node */}
@@ -68,15 +74,19 @@ export function Experience() {
                     className="hidden md:flex absolute left-[10px] top-6 w-[30px] h-[30px] rounded-full items-center justify-center"
                     style={{
                       background: 'var(--bg)',
-                      border: `2px solid ${isHackathon ? 'var(--accent-violet)' : 'var(--accent-blue)'}`,
-                      color: isHackathon ? 'var(--accent-violet)' : 'var(--accent-blue)',
-                      boxShadow: `0 0 18px color-mix(in oklab, ${
-                        isHackathon ? 'var(--accent-violet)' : 'var(--accent-blue)'
-                      } 40%, transparent)`,
+                      border: `2px solid ${accent}`,
+                      color: accent,
+                      boxShadow: `0 0 18px color-mix(in oklab, ${accent} 40%, transparent)`,
                     }}
                     aria-hidden="true"
                   >
-                    {isHackathon ? <Trophy className="w-3.5 h-3.5" /> : <Briefcase className="w-3.5 h-3.5" />}
+                    {isHackathon ? (
+                      <Trophy className="w-3.5 h-3.5" />
+                    ) : isLeadership ? (
+                      <Megaphone className="w-3.5 h-3.5" />
+                    ) : (
+                      <Briefcase className="w-3.5 h-3.5" />
+                    )}
                   </motion.div>
 
                   <Reveal delay={idx * 0.06}>
@@ -87,14 +97,24 @@ export function Experience() {
                             <span
                               className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full font-medium"
                               style={{
-                                background: isHackathon
-                                  ? 'color-mix(in oklab, var(--accent-violet) 15%, transparent)'
-                                  : 'color-mix(in oklab, var(--accent-blue) 14%, transparent)',
-                                color: isHackathon ? 'var(--accent-violet)' : 'var(--accent-blue)',
+                                background: `color-mix(in oklab, ${accent} 15%, transparent)`,
+                                color: accent,
                               }}
                             >
                               {item.type}
                             </span>
+                            {item.location ? (
+                              <span
+                                className="font-mono text-[10px] px-2 py-0.5 rounded-full"
+                                style={{
+                                  background: 'var(--surface-2)',
+                                  color: 'var(--text-subtle)',
+                                  border: '1px solid var(--border)',
+                                }}
+                              >
+                                {item.location}
+                              </span>
+                            ) : null}
                           </div>
                           <h3
                             className="font-display font-bold text-xl leading-snug"
@@ -136,9 +156,7 @@ export function Experience() {
                           >
                             <span
                               className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
-                              style={{
-                                background: isHackathon ? 'var(--accent-violet)' : 'var(--accent-blue)',
-                              }}
+                              style={{ background: accent }}
                               aria-hidden="true"
                             />
                             <span>{bullet}</span>

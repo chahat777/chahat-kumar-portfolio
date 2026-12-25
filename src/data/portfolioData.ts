@@ -3,7 +3,7 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   period: string;
-  type: 'Internship' | 'Competitive Engineering';
+  type: 'Internship' | 'Leadership' | 'Competitive Engineering';
   location?: string;
   summary: string;
   highlights: string[];
@@ -94,28 +94,76 @@ export const focusPillars = [
 
 export const experienceList: ExperienceItem[] = [
   {
-    id: 'codec-fullstack',
-    role: 'Full Stack Web Development Intern',
-    organization: 'Codec Technologies',
-    period: 'June – July 2025',
-    type: 'Internship',
+    id: 'campuscrew-ambassador',
+    role: 'Campus Ambassador',
+    organization: 'CampusCrew',
+    period: 'Dec 2026 – Present',
+    type: 'Leadership',
+    location: 'Online / On-site',
     summary:
-      'Built and connected responsive frontend interfaces with backend logic as part of an end-to-end web development internship.',
+      'Representing CampusCrew on campus by driving student outreach, brand ambassador initiatives, and campus placement awareness.',
     highlights: [
-      'Developed structured web pages and interactive UI flows focused on usability and responsiveness.',
-      'Integrated backend workflows and data persistence concepts to support reliable application behavior.',
-      'Followed clean Git-based collaboration habits and iterative debugging practices.',
+      'Coordinating brand ambassador programs and student engagement activities across online and on-site channels.',
+      'Supporting campus placement readiness, event communication, and peer community participation.',
     ],
-    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Django', 'Git'],
+    tags: ['Brand Ambassador', 'Campus Placement', 'Student Outreach', 'Community Building'],
+  },
+  {
+    id: 'syntecxhub-ai',
+    role: 'Summer Intern — Artificial Intelligence',
+    organization: 'Syntecxhub',
+    period: 'Jul 2026',
+    type: 'Internship',
+    location: 'Remote',
+    summary:
+      'Completed a 1-month online Artificial Intelligence internship focused on applied machine learning workflows and project-based problem solving.',
+    highlights: [
+      'Strengthened AI & Machine Learning fundamentals and Python programming for data-driven workflows.',
+      'Worked on data preprocessing, exploratory analysis, model training, and evaluation.',
+      'Built practical AI-based mini-projects emphasizing structured engineering and problem solving.',
+    ],
+    tags: ['Python', 'AI & ML', 'Data Preprocessing', 'Model Training', 'Evaluation'],
+  },
+  {
+    id: 'coer-summer-training',
+    role: 'Summer Internship / Training',
+    organization: 'COER University',
+    period: 'Jun – Jul 2026',
+    type: 'Internship',
+    location: 'Roorkee · Remote',
+    summary:
+      'Hands-on technical training strengthening core computer science foundations, software engineering practices, and analytical problem solving.',
+    highlights: [
+      'Gained practical exposure across DSA, JavaScript, Machine Learning, DevOps, and Quantitative Aptitude.',
+      'Improved programming fluency, analytical thinking, and applied problem solving through technical tasks.',
+    ],
+    tags: ['DSA', 'JavaScript', 'Machine Learning', 'DevOps', 'Quantitative Aptitude'],
+  },
+  {
+    id: 'inamigos-smm',
+    role: 'Social Media Marketing Intern (Amigo Internship)',
+    organization: 'InAmigos Foundation (IAF)',
+    period: 'Nov 2025',
+    type: 'Internship',
+    location: 'India · On-site',
+    summary:
+      'Supported digital outreach and communication initiatives for community-oriented programs, strengthening storytelling and audience engagement skills.',
+    highlights: [
+      'Created and managed engaging, mission-aligned social media content for ongoing campaigns.',
+      'Executed outreach strategies to boost audience engagement and online presence.',
+      'Expanded practical perspective on digital branding, presentation, and team collaboration.',
+    ],
+    tags: ['Digital Strategy', 'Content Creation', 'Campaigns', 'Community Outreach'],
   },
   {
     id: 'codec-ai',
     role: 'Artificial Intelligence Intern',
-    organization: 'Codec Technologies',
-    period: 'May – June 2025',
+    organization: 'Codec Technologies India',
+    period: 'Jul – Aug 2025',
     type: 'Internship',
+    location: 'Online · Full-time',
     summary:
-      'Focused on foundational AI/ML pipelines, data preprocessing, exploratory analysis, and model evaluation using the Python data ecosystem.',
+      'Explored Artificial Intelligence, Machine Learning, and data-driven solutions using Python, focusing on preprocessing, modeling, and evaluation.',
     highlights: [
       'Prepared and cleaned structured datasets through systematic preprocessing and exploratory analysis.',
       'Implemented and compared machine learning workflows using Scikit-learn, NumPy, and Pandas.',
@@ -124,19 +172,20 @@ export const experienceList: ExperienceItem[] = [
     tags: ['Python', 'Machine Learning', 'Scikit-learn', 'Pandas', 'NumPy', 'Data Preprocessing'],
   },
   {
-    id: 'inamigos-smm',
-    role: 'Social Media Marketing Intern',
-    organization: 'InAmigos Foundation',
-    period: 'November 2025',
+    id: 'codec-fullstack',
+    role: 'Full Stack Web Development Intern',
+    organization: 'Codec Technologies India',
+    period: 'Jun – Jul 2025',
     type: 'Internship',
+    location: 'Online · Full-time',
     summary:
-      'Supported digital outreach and communication initiatives for community-oriented programs, strengthening storytelling and audience engagement skills.',
+      'Built and connected responsive frontend interfaces with backend logic as part of an end-to-end web development internship.',
     highlights: [
-      'Crafted clear, mission-aligned messaging to communicate initiatives effectively across social channels.',
-      'Coordinated campaign ideas and content planning with team members under timeline goals.',
-      'Expanded practical perspective on digital branding, presentation, and user-centric communication.',
+      'Developed structured web pages and interactive UI flows focused on usability and responsiveness.',
+      'Integrated backend workflows and data persistence concepts to support reliable application behavior.',
+      'Followed clean Git-based collaboration habits and iterative debugging practices.',
     ],
-    tags: ['Digital Strategy', 'Content Communication', 'Community Outreach', 'Collaboration'],
+    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Django', 'Git'],
   },
   {
     id: 'hackathons',
